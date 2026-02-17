@@ -16,6 +16,7 @@ module.exports = grammar({
     $._dict_constructor,
     $._decorator,
     $._decorator_inline,
+    $.regex_pattern,
   ],
 
   extras: ($) => [$.comment, $.decorator, /[\s\uFEFF\u2060\u200B\u00A0]/],
@@ -464,6 +465,7 @@ module.exports = grammar({
         $.extension_expression,
         $.lazy_expression,
         $._jsx_element,
+        $.regex,
       ),
 
     parenthesized_expression: ($) =>
@@ -752,6 +754,7 @@ module.exports = grammar({
         $.number,
         $.true,
         $.false,
+        $.regex,
       ),
 
     variant_pattern: ($) =>
@@ -1327,6 +1330,34 @@ module.exports = grammar({
     lparen: ($) => alias($._lparen, "("),
     rparen: ($) => alias($._rparen, ")"),
     uncurry: ($) => ".",
+
+    regex: ($) =>
+      seq(
+        "/",
+        field("pattern", $.regex_pattern),
+        token.immediate(prec(1, "/")),
+        optional(field("flags", $.regex_flags)),
+      ),
+
+    regex_pattern: (_) =>
+      token.immediate(
+        prec(
+          -1,
+          repeat1(
+            choice(
+              seq(
+                "[",
+                repeat(choice(seq("\\", /./), /[^\]\\\n]/)),
+                "]",
+              ),
+              seq("\\", /./),
+              /[^/\\\[\n]/,
+            ),
+          ),
+        ),
+      ),
+
+    regex_flags: (_) => token.immediate(/[a-z]+/),
 
     _reserved_identifier: ($) => choice("async", "unpack"),
   },

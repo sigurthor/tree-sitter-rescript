@@ -295,3 +295,11 @@
 ;----------
 
 (ERROR) @error
+
+
+; Regex literals
+;---------------
+
+(regex "/" @punctuation.special)
+(regex_pattern) @string.special.regex
+(regex_flags) @operator

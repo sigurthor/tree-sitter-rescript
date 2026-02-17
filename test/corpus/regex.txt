@@ -1,0 +1,125 @@
+================
+Simple regex
+================
+
+let r = /hello/
+
+---
+
+(source_file
+  (let_declaration
+    (let_binding
+      pattern: (value_identifier)
+      body: (regex
+        pattern: (regex_pattern)))))
+
+================
+Regex with flags
+================
+
+let r = /hello/gi
+
+---
+
+(source_file
+  (let_declaration
+    (let_binding
+      pattern: (value_identifier)
+      body: (regex
+        pattern: (regex_pattern)
+        flags: (regex_flags)))))
+
+================
+Regex with escape sequences
+================
+
+let r = /\d+\.\d+/g
+
+---
+
+(source_file
+  (let_declaration
+    (let_binding
+      pattern: (value_identifier)
+      body: (regex
+        pattern: (regex_pattern)
+        flags: (regex_flags)))))
+
+================
+Regex with character class
+================
+
+let r = /[a-z]+/i
+
+---
+
+(source_file
+  (let_declaration
+    (let_binding
+      pattern: (value_identifier)
+      body: (regex
+        pattern: (regex_pattern)
+        flags: (regex_flags)))))
+
+================
+Regex with escaped forward slash
+================
+
+let r = /a\/b/
+
+---
+
+(source_file
+  (let_declaration
+    (let_binding
+      pattern: (value_identifier)
+      body: (regex
+        pattern: (regex_pattern)))))
+
+================
+Division is not misinterpreted as regex
+================
+
+let x = a / b
+
+---
+
+(source_file
+  (let_declaration
+    (let_binding
+      pattern: (value_identifier)
+      body: (binary_expression
+        left: (value_identifier)
+        right: (value_identifier)))))
+
+================
+Integer division
+================
+
+let x = 10 / 2
+
+---
+
+(source_file
+  (let_declaration
+    (let_binding
+      pattern: (value_identifier)
+      body: (binary_expression
+        left: (number)
+        right: (number)))))
+
+================
+Float division
+================
+
+let a = 1.0 /. 2.0
+
+---
+
+(source_file
+  (let_declaration
+    (let_binding
+      pattern: (value_identifier)
+      body: (binary_expression
+        left: (number)
+        right: (number)))))

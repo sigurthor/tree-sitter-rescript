@@ -15,6 +15,7 @@ enum TokenType {
   DICT_CONSTRUCTOR,
   DECORATOR,
   DECORATOR_INLINE,
+  REGEX_PATTERN,
 };
 
 typedef struct ScannerState {

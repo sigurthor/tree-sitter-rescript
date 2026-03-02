@@ -306,7 +306,9 @@ module.exports = grammar({
     tuple_type: ($) => prec.dynamic(-1, seq("(", commaSep1t($._type), ")")),
 
     variant_type: ($) =>
-      prec.left(seq(optional("|"), barSep1($.variant_declaration))),
+      prec.left(
+        seq(optional("|"), barSep1(choice($.variant_declaration, $.type_spread))),
+      ),
 
     variant_declaration: ($) =>
       prec.right(
@@ -539,7 +541,8 @@ module.exports = grammar({
 
     tuple: ($) => seq("(", commaSep2t($.expression), ")"),
 
-    array: ($) => seq("[", commaSept($.expression), "]"),
+    array: ($) =>
+      seq("[", commaSept(choice($.expression, $.spread_element)), "]"),
 
     list: ($) =>
       seq($._list_constructor, "{", optional(commaSep1t($._list_element)), "}"),

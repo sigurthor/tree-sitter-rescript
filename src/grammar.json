@@ -1244,8 +1244,17 @@
             "type": "SEQ",
             "members": [
               {
-                "type": "SYMBOL",
-                "name": "variant_declaration"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "variant_declaration"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "type_spread"
+                  }
+                ]
               },
               {
                 "type": "REPEAT",
@@ -1257,8 +1266,17 @@
                       "value": "|"
                     },
                     {
-                      "type": "SYMBOL",
-                      "name": "variant_declaration"
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "SYMBOL",
+                          "name": "variant_declaration"
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "type_spread"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -3047,8 +3065,17 @@
                   "type": "SEQ",
                   "members": [
                     {
-                      "type": "SYMBOL",
-                      "name": "expression"
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "SYMBOL",
+                          "name": "expression"
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "spread_element"
+                        }
+                      ]
                     },
                     {
                       "type": "REPEAT",
@@ -3060,8 +3087,17 @@
                             "value": ","
                           },
                           {
-                            "type": "SYMBOL",
-                            "name": "expression"
+                            "type": "CHOICE",
+                            "members": [
+                              {
+                                "type": "SYMBOL",
+                                "name": "expression"
+                              },
+                              {
+                                "type": "SYMBOL",
+                                "name": "spread_element"
+                              }
+                            ]
                           }
                         ]
                       }
